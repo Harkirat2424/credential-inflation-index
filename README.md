@@ -8,7 +8,7 @@
 
 ## Abstract
 
-We construct a novel **Credential Inflation Index (CII)** from 38,764 job postings across 89 BSE-listed Indian financial services firms (2020–2026) and test whether inflated hiring requirements predict lower employee satisfaction. Using a two-way fixed effects (TWFE) panel regression on 1,122 firm-quarter observations matched with 267,199 employee reviews from AmbitionBox, we find that a **1 standard deviation increase in CII is associated with a statistically significant 0.08–0.11 point decline in job security and overall satisfaction ratings** (on a 1–5 scale). A horse-race decomposition reveals that **Skill Count**—not education, experience, or skill difficulty—is the dominant driver. The effect persists at a one-quarter lag but vanishes by two quarters, suggesting firms partially self-correct their credential demands.
+We construct a novel **Credential Intensity Index (CII)** from 38,764 job postings across 89 BSE-listed Indian financial services firms (2020–2026) and test whether intensive hiring requirements predict lower employee satisfaction. Using a two-way fixed effects (TWFE) panel regression on 1,122 firm-quarter observations matched with 267,199 employee reviews from AmbitionBox, we find that a **1 standard deviation increase in CII is associated with a statistically significant 0.08–0.11 point decline in job security and overall satisfaction ratings** (on a 1–5 scale). A horse-race decomposition reveals that **Skill Count**—not education, experience, or skill difficulty—is the dominant driver. The effect persists at a one-quarter lag but vanishes by two quarters, suggesting firms partially self-correct their credential demands.
 
 ---
 
@@ -56,7 +56,7 @@ We construct a novel **Credential Inflation Index (CII)** from 38,764 job postin
 
 ## Methodology
 
-### 1. Credential Inflation Index (CII)
+### 1. Credential Intensity Index (CII)
 
 Each job posting is decomposed into five credential dimensions:
 
@@ -153,3 +153,4 @@ Satisfaction? Evidence from Indian Financial Services. Plaksha University.
 ## License
 
 This project is for academic purposes. Please contact the authors before reuse.
+
