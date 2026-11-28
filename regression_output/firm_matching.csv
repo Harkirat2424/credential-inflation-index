@@ -1,0 +1,148 @@
+rc_id,company_id,method,score,company_name,company
+30716,3854,exact,100.0,Karur Vysya Bank,Karur Vysya Bank Ltd.
+56388,456949,exact,100.0,Paisalo Digital,Paisalo Digital Ltd.
+57198,570883,exact,100.0,Ugro Capital,Ugro Capital Ltd.
+80048,83,exact,100.0,Crisil,Crisil Ltd.
+98770,3261,exact,100.0,Swastika Investmart,Swastika Investmart Ltd.
+103720,266203,exact,100.0,Capri Global Capital,Capri Global Capital Ltd.
+116876,725111,exact,100.0,ICRA Analytics,ICRA Analytics Ltd.
+124112,508094,exact,100.0,The Investment Trust of India ,The Investment Trust of India Ltd.
+134241,20198,exact,100.0,Transcorp International,Transcorp International Ltd.
+134263,12718,exact,100.0,Emkay Global Financial Services,Emkay Global Financial Services Ltd.
+171248,2570,exact,100.0,Union Bank of India,Union Bank of India
+208199,5012,exact,100.0,JM Financial,JM Financial Ltd.
+245719,519864,exact,100.0, Bajaj Finance,Bajaj Finance Ltd.
+347802,248922,exact,100.0,Motilal Oswal Financial Services,Motilal Oswal Financial Services Ltd.
+348058,22704,exact,100.0,Karnataka Bank,Karnataka Bank Ltd.
+349173,947711,exact,100.0,Poonawalla Fincorp,Poonawalla Fincorp Ltd.
+356922,237902,exact,100.0,Sakthi Finance,Sakthi Finance Ltd.
+373306,317047,exact,100.0,Master Trust,Master Trust Ltd.
+382519,562,exact,100.0,Axis Bank,Axis Bank Ltd.
+386190,12051,exact,100.0,IDBI Bank,IDBI Bank Ltd.
+416349,200672,exact,100.0,RBL Bank,RBL Bank Ltd.
+426147,234639,exact,100.0,Indostar Capital Finance Limited,Indostar Capital Finance Ltd.
+428264,215077,exact,100.0,Inditrade Capital,Inditrade Capital Ltd.
+447008,12059,exact,100.0,IndusInd Bank,IndusInd Bank Ltd.
+458128,28248,exact,100.0,Hem Securities,Hem Securities Ltd.
+486437,590893,exact,100.0,CSL Finance,CSL Finance Ltd.
+501848,293916,exact,100.0,Kotak Mahindra Bank,Kotak Mahindra Bank Ltd.
+581050,137,exact,100.0,HDFC Bank,HDFC Bank Ltd.
+600067,323041,exact,100.0,Five-Star Business Finance,Five-Star Business Finance Ltd.
+642157,255023,exact,100.0,Apollo Finvest,Apollo Finvest (India) Ltd.
+650351,932545,exact,100.0,Angel One,Angel One Ltd.
+693255,12083,exact,100.0,Yes Bank,YES BANK Ltd.
+718763,2338,exact,100.0,Bank of Baroda,Bank of Baroda
+725526,15030,exact,100.0,RR Financial Consultants,RR Financial Consultants Ltd.
+735574,2552,exact,100.0,Bank of India,Bank of India
+767738,12213,exact,100.0,Canara Bank,Canara Bank
+783871,215679,exact,100.0,State Street Corporation,State Street Corp.
+820051,2241,exact,100.0,State Bank of India,State Bank of India
+825450,251761,exact,100.0,Arman Financial Services,Arman Financial Services Ltd.
+851595,12040,exact,100.0,IIFL Finance,IIFL Finance Ltd.
+853437,160311,exact,100.0,Multi Commodity Exchange of India,Multi Commodity Exchange of India Ltd.
+861087,18776,exact,100.0,Indo Thai Securities,Indo Thai Securities Ltd.
+881980,6527,exact,100.0,Sundaram Finance,Sundaram Finance Ltd.
+913540,200861,exact,100.0,Bajaj Finserv,Bajaj Finserv Ltd.
+970181,224294,exact,100.0,BLB,BLB Ltd.
+992382,4112,exact,100.0,City Union Bank,City Union Bank Ltd.
+994450,479683,exact,100.0,Kreon Finnancial Services,Kreon Finnancial Services Ltd.
+1000279,2450,exact,100.0,Aditya Birla Money,Aditya Birla Money Ltd.
+1022067,374545,exact,100.0,A K Capital Services,A. K. Capital Services Ltd.
+1024754,295066,exact,100.0,Aditya Birla Capital,Aditya Birla Capital Ltd.
+1039788,373861,exact,100.0,Shriram Finance,Shriram Finance Ltd.
+1048011,134,exact,100.0,ICICI Bank,ICICI Bank Ltd.
+1065506,20119,exact,100.0,Encore Capital Group,"Encore Capital Group, Inc."
+1115282,201070,exact,100.0,IDFC FIRST Bank,IDFC First Bank Ltd.
+1195574,261518,exact,100.0,Globe Capital Market,Globe Capital Market Ltd.
+1203491,292091,exact,100.0,Geojit Financial Services,Geojit Financial Services Ltd.
+1219697,301062,exact,100.0,AU Small Finance Bank,AU Small Finance Bank Ltd.
+1239696,201265,exact,100.0,Manappuram Finance,Manappuram Finance Ltd.
+1248403,19909,exact,100.0,Arihant Capital Markets,Arihant Capital Markets Ltd.
+1269040,193814,exact,100.0,Choice International,Choice International Ltd.
+1285861,201101,exact,100.0,DCB Bank,DCB Bank Ltd.
+1452714,396777,exact,100.0,Crest Ventures,Crest Ventures Ltd.
+1471551,152668,exact,100.0,Bandhan Bank,Bandhan Bank Ltd.
+4197890,254506,exact,100.0,Indian Renewable Energy Development Agency,Indian Renewable Energy Development Agency Ltd.
+5073175,248922,exact,100.0,Motilal Oswal Financial Services,Motilal Oswal Financial Services Ltd
+6356912,292729,exact,100.0,Srg Housing Finance,SRG Housing Finance Ltd.
+6981234,611399,exact,100.0,VECTOR FINANCE,VECTOR FINANCE PVT LTD
+7913874,25060,exact,100.0,Systematix Shares & Stocks,Systematix Shares & Stocks (India) Ltd.
+7987609,900217,exact,100.0,Dhani Services,Dhani Services Ltd.
+20992423,366028,exact,100.0,Cholamandalam Investment & Finance,Cholamandalam Investment & Finance Co. Ltd.
+22152886,256041,exact,100.0,Max Financial Services,Max Financial Services Ltd.
+22171564,517791,exact,100.0,Muthoot Finance,Muthoot Finance Ltd.
+22210736,32400,exact,100.0,Muthoot Capital Services,Muthoot Capital Services Ltd.
+11207,601553,fuzzy,88.46153846153845,FINKURVE FINANCIAL SERVICES,Finbud Financial Services Ltd.
+74145,4964,fuzzy,86.95652173913044,SBI Cards & Payment Services,SBI Payment Services Pvt Ltd.
+103229,12040,fuzzy,86.95652173913044,IIFL Finance,IKF Finance Ltd.
+158100,362041,fuzzy,86.27450980392157,Anka Technology Solutions,OnEMI Technology Solutions Ltd.
+192598,251761,fuzzy,88.46153846153845,Arman Financial Services,A financial services company
+213885,297458,fuzzy,85.71428571428572,Dixon Technologies,"Fina Technologies, Inc."
+250146,256041,fuzzy,85.1063829787234,Max Financial Services,Sakthi Financial Services Ltd.
+363350,161532,fuzzy,87.5,IFCI Financial Services,SelFin India Financial Services Pvt Ltd.
+383094,201101,fuzzy,87.5,DCB Bank,CSB Bank Ltd.
+477885,609878,fuzzy,85.71428571428572,Ashima Group,AIA Group Ltd.
+614377,332,fuzzy,88.88888888888889,Tata Technologies,Atyati Technologies Pvt Ltd.
+623301,256041,fuzzy,95.45454545454545,Max Financial Services,MAS Financial Services Ltd.
+632075,251761,fuzzy,89.79591836734694,Arman Financial Services,Avanse Financial Services Ltd.
+665874,256041,fuzzy,85.1063829787234,Max Financial Services,Nabard Financial Services Ltd.
+762679,1910280,fuzzy,90.9090909090909,Jio Financial Services,LSI Financial Services Pvt Ltd.
+830577,292729,fuzzy,87.17948717948718,Srg Housing Finance,Roha Housing Finance Pvt Ltd.
+846163,28248,fuzzy,85.71428571428572,Hem Securities,NNM Securities Pvt Ltd.
+874687,221130,fuzzy,85.71428571428572,Suzlon Group,Suncorp Group Ltd.
+879339,20198,fuzzy,85.71428571428572,Transcorp International,TT International
+921259,601553,fuzzy,85.18518518518519,FINKURVE FINANCIAL SERVICES,Finvasia Financial Services Pvt Ltd.
+971335,212603,fuzzy,96.42857142857143,Central Depository Services (I),Central Depository Services (India) Ltd.
+992704,4108,fuzzy,85.71428571428572,CareEdge Ratings,CARE Ratings Ltd.
+1026730,153350,fuzzy,85.71428571428572,PolicyBazaar,Policybazaar Uae
+1026994,479683,fuzzy,89.36170212765957,Kreon Finnancial Services,InCred Financial Services Ltd.
+1051007,251761,fuzzy,85.71428571428572,Arman Financial Services,Adroit Financial Services Pvt Ltd.
+1115485,255005,fuzzy,90.9090909090909,ACS Technologies,"SS&C Technologies, Inc."
+1160178,201101,fuzzy,87.5,DCB Bank,DBS Bank Ltd.
+1167422,297458,fuzzy,85.71428571428572,Dixon Technologies,KFin Technologies Ltd.
+1224587,255005,fuzzy,90.9090909090909,ACS Technologies,GACM Technologies Ltd.
+1229109,189769,fuzzy,87.5,TTK Healthcare,TTK Healthcare TPA Pvt Ltd.
+1301367,256041,fuzzy,86.36363636363636,Max Financial Services,HDB Financial Services Ltd.
+1346925,161532,fuzzy,87.5,IFCI Financial Services,LICHFL Financial Services Ltd.
+1869712,374545,fuzzy,85.71428571428572,A K Capital Services,Agile Capital Services Pvt Ltd.
+1898199,251761,fuzzy,88.88888888888889,Arman Financial Services,AK Financial Services
+1994076,28248,fuzzy,85.71428571428572,Hem Securities,JHP Securities Pvt. Ltd.
+2034718,251761,fuzzy,89.36170212765957,Arman Financial Services,APAC Financial Services Pvt Ltd.
+2088011,251761,fuzzy,93.87755102040816,Arman Financial Services,Arohan Financial Services Ltd.
+2722544,366028,fuzzy,87.67123287671232,Cholamandalam Investment & Finance,Cholamandalam Investments & Finance Company Ltd
+2987400,267601,fuzzy,85.0,Auric Techno Services,CSV Techno Services Pvt. Ltd.
+3555601,601553,fuzzy,87.27272727272728,FINKURVE FINANCIAL SERVICES,Finnovate Financial Services Pvt Ltd.
+3557051,161532,fuzzy,85.71428571428572,IFCI Financial Services,Finwizz Financial Services Pvt Ltd.
+3804425,790955,fuzzy,93.5483870967742,Golden Legand Leasing and Finance Limited,Golden Legand Leasing & Finance Ltd.
+4144453,137,fuzzy,88.88888888888889,HDFC Bank,IDFC BANK LIMITED
+4714905,256041,fuzzy,90.9090909090909,Max Financial Services,LMV Financial Services Pvt Ltd.
+5084268,256041,fuzzy,95.45454545454545,Max Financial Services,MPA Financial Services Pvt Ltd.
+5470675,1324645,fuzzy,91.30434782608697,PTC India Financial Services,PATNI FINANCIAL SERVICES PVT LTD
+5479317,161532,fuzzy,87.5,IFCI Financial Services,Pb Financial Services IMF Pvt Ltd
+5749270,255005,fuzzy,85.71428571428572,ACS Technologies,Qnance Technologies LLP
+6059755,220758,fuzzy,85.71428571428572,Sify Technologies,SBNRI Technologies Pvt Ltd.
+6871657,20198,fuzzy,85.0,Transcorp International,Uas International Pty Ltd.
+7837192,772541,fuzzy,85.71428571428572, Capital India Finance,Nacre Capital
+7847209,617520,fuzzy,87.17948717948718,Odyssey Technologies,"Odessa Technologies, Inc."
+8956412,396777,fuzzy,85.71428571428572,Crest Ventures,Arete Ventures
+11941979,252131,fuzzy,88.23529411764706,Kesar Enterprises,Eshan Enterprises Inc
+14117348,183051,fuzzy,85.71428571428572,NPR Finance,Jp Finance
+14473521,256041,fuzzy,86.36363636363636,Max Financial Services,L&T Financial Services Ltd.
+15567496,251761,fuzzy,91.66666666666666,Arman Financial Services,Ekara Financial Services Pvt Ltd
+16825664,256041,fuzzy,90.9090909090909,Max Financial Services,Pms Financial Services
+17050662,332,fuzzy,86.48648648648648,Tata Technologies,Prorata Technologies Pvt Ltd.
+18303765,10412,fuzzy,86.48648648648648,Saven Technologies,smallcase Technologies Pvt. Ltd.
+20961950,609878,fuzzy,91.66666666666666,Ashima Group,Ashika Group
+22161030,201128,fuzzy,85.71428571428572,Federal Bank,The Federal Bank Ltd. (India)
+22174080,2323,fuzzy,88.57142857142857,ICICI Lombard General Insurance Company,ICICI Lombard General Insurance Co. Ltd.
+24446103,256041,fuzzy,85.1063829787234,Max Financial Services,NAVYOG FINANCIAL SERVICES
+48492107,270583,fuzzy,85.71428571428572,AMCO INDIA,MCo Corp.
+48492814,292729,fuzzy,85.0,Srg Housing Finance,Vastu Housing Finance Corp. Ltd.
+93311281,3152,fuzzy,92.85714285714286,Intec Capital,Fintech Capital
+93380257,900217,fuzzy,85.71428571428572,Dhani Services,Daily Services
+94225321,12610,fuzzy,86.95652173913044,Bharat Forge,Bharat Fincare™
+94539430,1324645,fuzzy,87.5,PTC India Financial Services,Mitcsco Financial Services
+94942355,256041,fuzzy,90.9090909090909,Max Financial Services,Rao Financial Services
+95707837,256041,fuzzy,87.5,Max Financial Services,Rukmani Financial Services
+97007172,251761,fuzzy,89.79591836734694,Arman Financial Services,ARM OF INDIA FINANCIAL SERVICES
+98670639,256041,fuzzy,90.9090909090909,Max Financial Services,B M Financial Services India Pvt Ltd.

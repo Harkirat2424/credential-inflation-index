@@ -1,0 +1,39 @@
+# ── Data (too large for GitHub) ─────────────────────────────────────
+# Raw datasets — download separately (see README)
+india_financial_services.csv
+jobs.csv
+reviews_data.zip
+financial_company_reference.csv
+Dataset for PE - Employee Reviews/
+data/
+
+# Intermediate pipeline outputs (reproducible from raw data)
+cii_output/sample_25k.csv
+cii_output/extracted_features.csv
+cii_output/cii_job_level.csv
+cii_output/checkpoints/
+
+# ── Secrets ─────────────────────────────────────────────────────────
+.env
+*.key
+gemini_api_key.txt
+
+# ── OS / Editor ─────────────────────────────────────────────────────
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# ── Duplicates & Drafts (kept locally, not in repo) ────────────────
+pemid (1).pptx
+final_presentation.pdf
+final_presentation1.pdf
+progress.pdf
+slides_info.docx
+CII_Project_Overview_Report.docx
+pemid_slides/
+ppt_package/
+final_presentation_1.pdf
