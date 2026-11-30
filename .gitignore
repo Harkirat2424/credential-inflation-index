@@ -5,7 +5,8 @@ jobs.csv
 reviews_data.zip
 financial_company_reference.csv
 Dataset for PE - Employee Reviews/
-data/
+# data/ at root only (not paper/data/)
+/data/
 
 # Intermediate pipeline outputs (reproducible from raw data)
 cii_output/sample_25k.csv

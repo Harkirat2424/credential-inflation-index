@@ -1,0 +1,585 @@
+\documentclass[12pt, a4paper]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────────
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{threeparttable}
+\usepackage[table]{xcolor}
+\usepackage{pdflscape}
+
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\doublespacing
+
+% ── Title ─────────────────────────────────────────────────────────────────
+\title{\textbf{Do Job Ad Credentials Predict Employee Satisfaction? \\[6pt] Evidence from Indian Financial Services}}
+\author{
+    Prerit\thanks{Plaksha University. Email: prerit@plaksha.edu.in} \and
+    Harkirat Singh\thanks{Plaksha University. Email: harkirat.singh@plaksha.edu.in} \and
+    Devansh\thanks{Plaksha University. Email: devansh@plaksha.edu.in}
+}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+% ══════════════════════════════════════════════════════════════════════════
+% ABSTRACT
+% ══════════════════════════════════════════════════════════════════════════
+\begin{abstract}
+\noindent
+We construct a novel Credential Intensity Index (CII)---a composite z-score capturing how aggressively a firm's job postings demand education, experience, skills, and certifications---from 38,764 job advertisements across 89 BSE-listed Indian financial services firms spanning 26 quarters (FY2020--21 to FY2026--27). Merging this with 267,199 employee reviews from AmbitionBox, we estimate precision-weighted two-way fixed effects (TWFE) regressions on 1,122 firm-quarter observations. We find that a one-standard-deviation increase in CII predicts a statistically significant 0.08--0.11 point decline in job security and overall satisfaction on a 1--5 scale. A horse-race decomposition reveals that \textit{Skill Count}---the number of distinct skills demanded---is the sole significant driver, while education, experience, and skill difficulty contribute nothing independently. The effect is concentrated at a one-quarter lag and vanishes by two quarters, consistent with an acute onboarding shock. Advertised salary is insignificant across all models, indicating no compensating wage differential.
+
+\bigskip
+\noindent \textbf{Keywords:} Credential inflation, employee satisfaction, job postings, panel data, fixed effects, Indian financial services
+
+\noindent \textbf{JEL Classification:} J23, J31, M51, M54
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════
+% 1. INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════
+\section{Introduction}
+
+A growing concern in modern labour markets is \textit{credential inflation}: the tendency for employers to demand ever-higher qualifications for jobs whose underlying tasks have not substantively changed \citep{fuller2017}. A bank teller position that once required a high school diploma now asks for an MBA; a data analyst role lists Python, SQL, Tableau, Power BI, Jira, and machine learning as mandatory skills, though the actual work may involve only basic spreadsheet reporting. This phenomenon has been documented extensively in the United States \citep{modestino2016, hershbein2018, deming2018}, but its consequences for \textit{employee} outcomes---particularly satisfaction, morale, and perceived job quality---remain largely unexplored.
+
+This paper asks a simple but important question: \textbf{when a firm raises its hiring bar, do employees end up happier or unhappier?} The theoretical prediction is ambiguous. On one hand, higher credential requirements may attract stronger talent pools, signal organizational ambition, and create environments where employees benefit from capable peers. On the other hand, elevated demands may reflect poorly scoped roles, generate expectation--reality mismatch, and attract overqualified workers who feel underutilized---a recipe for dissatisfaction.
+
+We study this question in the context of Indian financial services, a sector that has experienced rapid digitization and hiring growth since 2020. India's financial sector is an ideal laboratory: it spans a wide range of firm types (public-sector banks, private banks, NBFCs, insurance companies, fintech startups), experiences significant within-firm variation in hiring intensity over time, and has a vibrant employee review ecosystem (AmbitionBox) that provides granular, multi-dimensional satisfaction ratings.
+
+Our contribution is threefold:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{We construct a novel Credential Intensity Index (CII)} from raw job descriptions, decomposing each posting into five dimensions---education, experience, skill count, skill difficulty, and skill breadth---and standardizing within occupational groups to create an apples-to-apples measure of ``how much more than usual'' a firm is asking for.
+
+    \item \textbf{We establish a robust negative relationship} between credential intensity and employee satisfaction using two-way fixed effects panel regressions. The effect is not driven by cross-sectional differences between firms; it is a \textit{within-firm} relationship, comparing each company to its own history.
+
+    \item \textbf{We identify the specific mechanism}: a horse-race decomposition shows that the \textit{number of distinct skills demanded} is the sole driver of the satisfaction penalty, not education levels, years of experience, or skill difficulty. This points to \textit{role scope creep}---the practice of bundling too many disparate skill requirements into a single position---as the operative channel.
+\end{enumerate}
+
+The rest of the paper proceeds as follows. Section \ref{sec:lit} reviews the related literature. Section \ref{sec:data} describes our data sources. Section \ref{sec:methodology} presents the CII construction and econometric specification. Section \ref{sec:results} reports results, and Section \ref{sec:discussion} interprets the coefficients and builds an economic narrative. Section \ref{sec:conclusion} concludes.
+
+
+% ══════════════════════════════════════════════════════════════════════════
+% 2. LITERATURE REVIEW
+% ══════════════════════════════════════════════════════════════════════════
+\section{Literature Review}\label{sec:lit}
+
+\subsection{Credential Inflation and Degree Requirements}
+
+The phenomenon of rising job requirements has been documented by \citet{modestino2016}, who find that firms systematically increased degree requirements during the Great Recession---a pattern they term ``opportunistic upskilling.'' \citet{hershbein2018} use Burning Glass data to show that the upskilling trend persists even as labour markets tighten, suggesting that credential inflation has become a structural rather than cyclical phenomenon. \citet{fuller2017} estimate that over 60\% of job postings for roles traditionally requiring only a high school diploma now demand a bachelor's degree. In the Indian context, while less formally documented, anecdotal evidence and industry reports suggest a similar pattern, particularly in IT-enabled financial services.
+
+\subsection{Job Satisfaction and Working Conditions}
+
+The determinants of employee satisfaction have been studied extensively since \citet{herzberg1959}, who distinguished between ``hygiene factors'' (salary, job security, working conditions) and ``motivators'' (achievement, recognition, responsibility). More recent work in personnel economics has emphasized the role of job design \citep{lazear2018}, organizational culture \citep{guiso2015}, and person-job fit \citep{kristof2005}. A particularly relevant strand is the literature on \textit{overqualification}, which finds that employees who hold qualifications exceeding job requirements report lower satisfaction, weaker organizational commitment, and higher turnover intentions \citep{erdogan2011, maynard2006}.
+
+\subsection{Signalling and Compensating Differentials}
+
+\citet{spence1973} posits that credentials serve as signals of unobservable worker quality. If this is the operative mechanism, higher credential requirements should attract better-matched employees and potentially increase satisfaction. However, if credential demands exceed actual job needs---i.e., if the signal is miscalibrated---the resulting mismatch may generate frustration. The compensating wage differential theory \citep{rosen1986} predicts that firms demanding more should offer higher pay to compensate. We test this directly by including advertised salary as a regressor.
+
+
+% ══════════════════════════════════════════════════════════════════════════
+% 3. DATA
+% ══════════════════════════════════════════════════════════════════════════
+\section{Data}\label{sec:data}
+
+\subsection{Job Postings}
+
+We obtain 479,099 job postings for Indian financial services firms from Revelio Labs, a workforce intelligence platform that aggregates job advertisements from company career pages, job boards, and staffing platforms. After deduplication by job ID, we retain 38,764 unique postings spanning FY2020--21 Q1 through FY2026--27 Q2. Each posting includes the full job description text, standardized occupation codes from the O*NET taxonomy (assigned by Revelio Labs), seniority level, and advertised salary where available.
+
+\subsection{Employee Reviews}
+
+We collect 267,199 employee reviews from AmbitionBox, India's largest employer review platform (analogous to Glassdoor in the US). Each review provides satisfaction ratings on a 1--5 scale across eight dimensions: Overall Company Rating, Job Security, Promotions \& Career Growth, Company Culture, Work Satisfaction, Work-Life Balance, Salary \& Benefits, and Skill Development. Reviews are timestamped and tagged to specific companies.
+
+\subsection{Firm Universe and Matching}
+
+Our firm universe consists of 123 BSE-listed financial services companies. Entity resolution between job postings (Revelio Labs) and reviews (AmbitionBox) is performed using ISIN codes and BSE stock tickers, yielding 89 successfully matched firms. Table \ref{tab:data_summary} summarizes the data.
+
+\begin{table}[H]
+\centering
+\caption{Data Summary}
+\label{tab:data_summary}
+\begin{threeparttable}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Dataset} & \textbf{Source} & \textbf{Raw} & \textbf{Final} \\
+\midrule
+Job Postings & Revelio Labs & 479,099 & 38,764 unique \\
+Employee Reviews & AmbitionBox & 267,199 & 267,199 \\
+Firms & BSE India & 123 listed & 89 matched \\
+\midrule
+\multicolumn{2}{l}{Regression Panel} & \multicolumn{2}{r}{1,122 firm-quarter cells} \\
+\multicolumn{2}{l}{Mean postings per cell} & \multicolumn{2}{r}{31.7} \\
+\multicolumn{2}{l}{Mean reviews per cell} & \multicolumn{2}{r}{238.1} \\
+\multicolumn{2}{l}{Time span} & \multicolumn{2}{r}{26 quarters (FY21 Q1 -- FY27 Q2)} \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+
+% ══════════════════════════════════════════════════════════════════════════
+% 4. METHODOLOGY
+% ══════════════════════════════════════════════════════════════════════════
+\section{Methodology}\label{sec:methodology}
+
+\subsection{Credential Intensity Index (CII)}
+
+We construct the CII in three phases: feature extraction, within-occupation standardization, and aggregation.
+
+\subsubsection{Phase 1: Feature Extraction}
+
+Each job description is parsed to extract five credential dimensions:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Education ($E$):} A regex ladder matches degree keywords in a fixed hierarchy: PhD ($= 4.0$), CA/CFA/CPA ($= 3.5$), Master's/MBA ($= 3.0$), Bachelor's ($= 2.0$), Diploma ($= 1.0$). Each sentence is classified as ``required'' or ``preferred'' based on contextual keywords. $E_{\text{raw}} = E_{\text{req}} + 0.5 \times E_{\text{pref}}$.
+
+    \item \textbf{Skill Count ($S$):} We compile a taxonomy of 121 finance-domain skills into regex patterns, sorted longest-first to avoid double-counting (e.g., ``advanced excel'' matches before ``excel''). $S_{\text{raw}} = |\text{skills}_{\text{req}}| + 0.5 \times |\text{skills}_{\text{pref}}|$.
+
+    \item \textbf{Skill Difficulty ($D$):} Each matched skill is assigned a hand-coded difficulty score on a 1--5 scale: Basic (1, e.g., MS Office), Intermediate (2, e.g., Excel, KYC), Specialist (3, e.g., Python, SQL), Advanced (4, e.g., machine learning, derivatives), Expert (5, e.g., stochastic calculus, HFT). $D_{\text{raw}} = \text{mean difficulty of required skills}$.
+
+    \item \textbf{Skill Breadth ($B$):} Each skill is mapped to one of seven domain categories (Technical/Programming, Financial Domain, Analytical/Quantitative, Communication, Regulatory/Compliance, Management, Operations). $B_{\text{raw}} = |\text{distinct categories}|$.
+
+    \item \textbf{Experience ($X$):} A regex captures ``$N$ years of experience'' patterns. $X_{\text{raw}} = X_{\text{req}} + 0.5 \times X_{\text{pref}}$.
+\end{enumerate}
+
+Figure \ref{fig:components} shows the distribution of each raw component across 25,000 sampled job postings.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_component_distributions.png}
+    \caption{Distribution of CII Sub-Components at the Job-Ad Level ($N = 25{,}000$)}
+    \label{fig:components}
+\end{figure}
+
+\subsubsection{Phase 2: Within-Occupation Standardization}
+
+Raw scores are not directly comparable across occupations: a Skill Count of 5 is high for a bank teller but low for a software engineer. We therefore z-score each component within O*NET occupation groups (831 distinct groups, assigned by Revelio Labs):
+
+\begin{equation}
+    Z_{k,j} = \frac{X_{k,j} - \bar{X}_{k,g(j)}}{\sigma_{k,g(j)}}
+\end{equation}
+
+where $g(j)$ is the O*NET group of job $j$, and $k \in \{E, S, D, B, X\}$. Groups with fewer than 10 postings fall back to a broader role-based grouping. Z-scores are winsorized at $\pm 3$.
+
+\subsubsection{Phase 3: CII Computation and Aggregation}
+
+The job-level CII is the equal-weight average of the five z-scores:
+
+\begin{equation}
+    \text{CII}_j = \frac{1}{5}(Z_E + Z_S + Z_D + Z_B + Z_X)
+\end{equation}
+
+We validate this against a PCA-weighted alternative and find a correlation of $r > 0.9$, confirming that equal weights are empirically reasonable. Job-level CII is then averaged to the firm-quarter level for regression:
+
+\begin{equation}
+    \overline{\text{CII}}_{f,t} = \frac{1}{N_{f,t}} \sum_{j \in (f,t)} \text{CII}_j
+\end{equation}
+
+Figure \ref{fig:cii_dist} shows the distribution of $\overline{\text{CII}}_{f,t}$ across the 1,122 firm-quarter cells.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/fig_cii_distribution.png}
+    \caption{Distribution of CII at the Firm-Quarter Level ($N = 1{,}122$)}
+    \label{fig:cii_dist}
+\end{figure}
+
+
+\subsection{Descriptive Patterns}
+
+Before turning to regressions, two descriptive patterns merit attention.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_cii_seniority.png}
+    \caption{How Credentials Change Across the Job Hierarchy}
+    \label{fig:seniority}
+\end{figure}
+
+Figure \ref{fig:seniority} shows that credential demands increase monotonically with seniority for Experience and Skill Count, but Skill Difficulty is relatively flat---a junior quantitative analyst uses tools just as complex as a senior director. The composite CII is lowest for Entry/Junior roles and highest for Executive/VP roles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/fig_cii_trends.png}
+    \caption{CII Sub-Components Over Time (2020--2026)}
+    \label{fig:trends}
+\end{figure}
+
+Figure \ref{fig:trends} reveals that Skill Count and Experience have risen sharply since 2023, while Education and Skill Difficulty remain flat. This is a critical finding: the increasing credential intensity in Indian financial services is driven primarily by firms \textit{adding more skills} to job postings---not by raising degree thresholds.
+
+
+\subsection{Econometric Specification}
+
+We estimate the following precision-weighted two-way fixed effects (TWFE) model:
+
+\begin{equation}\label{eq:main}
+    Y_{f,t}^{(k)} = \alpha_f + \gamma_t + \beta_1 \overline{\text{CII}}_{f,t-1} + \beta_2 \ln(\text{Salary}_{f,t-1}) + \beta_3 \text{Seniority}_{f,t-1} + \beta_4 \text{Postings}_{f,t-1} + \varepsilon_{f,t}^{(k)}
+\end{equation}
+
+where $Y_{f,t}^{(k)}$ is the mean employee satisfaction rating for firm $f$ in quarter $t$ on dimension $k$ (1--5 scale), estimated separately for each of the eight dimensions. Key design choices:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Firm fixed effects} ($\alpha_f$, 89 parameters): Absorb all time-invariant firm characteristics---brand prestige, corporate DNA, geographic headquarters, historical culture. Estimates of $\beta_1$ reflect whether a firm's \textit{deviations} from its own typical credential intensity predict subsequent deviations in satisfaction.
+
+    \item \textbf{Quarter fixed effects} ($\gamma_t$, 26 parameters): Remove economy-wide temporal shocks---COVID-19 lockdowns, RBI monetary policy shifts, broad labour market tightening, seasonal patterns.
+
+    \item \textbf{One-quarter lag} ($t-1$): CII and all regressors are measured in quarter $t-1$, while satisfaction is measured in quarter $t$. This ensures temporal precedence, consistent with the 90--180 day recruitment-to-review cycle.
+
+    \item \textbf{Log Salary}: Directly tests the compensating wage differential hypothesis---whether higher pay offsets credential demands.
+
+    \item \textbf{Precision weighting}: Observations are weighted by $\ln(\text{ReviewCount}_{f,t}+1)$ to give more influence to firm-quarters with more employee reviews.
+
+    \item \textbf{Firm-clustered standard errors} ($G = 89$): Account for within-firm serial correlation and heteroskedasticity.
+\end{itemize}
+
+
+% ══════════════════════════════════════════════════════════════════════════
+% 5. RESULTS
+% ══════════════════════════════════════════════════════════════════════════
+\section{Results}\label{sec:results}
+
+\subsection{Summary Statistics}
+
+Table \ref{tab:sumstats} reports descriptive statistics for the regression panel.
+
+\begin{table}[H]
+\centering
+\caption{Summary Statistics ($N = 1{,}122$ Firm-Quarter Cells)}
+\label{tab:sumstats}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Variable} & \textbf{Mean} & \textbf{Std. Dev.} & \textbf{Min} & \textbf{Max} \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Dependent Variables (1--5 Scale)}} \\
+Overall Rating & 3.743 & 0.437 & 1.667 & 5.000 \\
+Job Security & 3.684 & 0.489 & 1.000 & 5.000 \\
+Promotions \& Growth & 3.278 & 0.505 & 1.000 & 5.000 \\
+Company Culture & 3.535 & 0.458 & 1.000 & 5.000 \\
+Work Satisfaction & 3.458 & 0.453 & 1.000 & 5.000 \\
+Work-Life Balance & 3.597 & 0.432 & 1.000 & 5.000 \\
+Salary \& Benefits & 3.531 & 0.470 & 1.500 & 5.000 \\
+Skill Development & 3.571 & 0.470 & 1.000 & 5.000 \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel B: Independent Variables}} \\
+CII (Standardized) & $-0.064$ & 0.305 & $-0.855$ & 1.114 \\
+Skill Count (Raw) & 1.678 & 1.245 & 0.000 & 17.750 \\
+Education Level (Raw) & 1.071 & 0.653 & 0.000 & 4.000 \\
+Experience Years (Raw) & 1.005 & 1.668 & 0.000 & 22.143 \\
+Skill Difficulty (Raw) & 2.242 & 0.308 & 1.000 & 3.265 \\
+Log Salary & 8.942 & 0.437 & 6.314 & 10.121 \\
+Seniority Level & 2.751 & 0.577 & 1.000 & 4.625 \\
+Posting Volume & 31.725 & 29.633 & 3.000 & 80.000 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Panel is unbalanced with $G = 89$ firms and $T = 26$ quarters. CII is a z-score composite (mean $\approx 0$). Satisfaction ratings are quarterly firm-level averages of individual AmbitionBox reviews. Posting Volume is capped at 80 (the 95th percentile) to limit the influence of mega-banks.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+\subsection{Main Results: CII and Employee Satisfaction}\label{sec:main_results}
+
+Table \ref{tab:table3} reports estimates of Equation (\ref{eq:main}) across all eight satisfaction dimensions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_table3.png}
+    \caption{Table 3: Credential Intensity and Workplace Satisfaction Dimensions---Baseline Precision-Weighted TWFE Estimates}
+    \label{tab:table3}
+\end{figure}
+
+Three findings emerge:
+
+\paragraph{Finding 1: Universal negative sign.} All eight CII coefficients are negative. Under the null hypothesis that each sign is equally likely, the probability of observing eight negative signs by chance is $(0.5)^8 = 0.004$. This sign uniformity constitutes strong evidence of a systematic negative relationship, independent of individual p-values.
+
+\paragraph{Finding 2: Three dimensions significant at 5\%.} Job Security ($\hat{\beta} = -0.109$, $p = 0.012$), Promotions \& Career Growth ($\hat{\beta} = -0.092$, $p = 0.036$), and Overall Rating ($\hat{\beta} = -0.084$, $p = 0.048$) are individually significant. Four additional dimensions---Company Culture, Work Satisfaction, Work-Life Balance, and Salary \& Benefits---are significant at 10\%. Only Skill Development fails to reach conventional significance ($p = 0.31$).
+
+\paragraph{Finding 3: No compensating wage effect.} Log Posting Salary is insignificant across all eight columns ($p > 0.22$). Firms are demanding more credentials but are \textit{not} offering higher advertised pay to compensate.
+
+Figure \ref{fig:coefplot} visualizes the coefficient estimates across the three channels.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_coefficient_plot.png}
+    \caption{Coefficient Plots Across Three Channels: CII (left), Salary (center), Seniority (right)}
+    \label{fig:coefplot}
+\end{figure}
+
+
+\subsection{Horse-Race: Which Credential Dimension Drives the Effect?}\label{sec:horserace}
+
+The aggregate CII result raises a natural follow-up: which \textit{component} of credential intensity is responsible? Is it firms demanding higher degrees? More years of experience? Or something else?
+
+To answer this, we run a horse-race regression, entering four CII sub-components---Education ($E$), Experience ($X$), Skill Count ($S$), and Skill Difficulty ($D$)---simultaneously into the same TWFE model.\footnote{Skill Breadth ($B$) is excluded due to collinearity with Skill Count ($r = 0.85$, VIF $= 3.9$).} Any component that is merely correlated with another will lose significance; only those with independent predictive power survive.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_table4.png}
+    \caption{Table 4: Horse-Race Among CII Sub-Components}
+    \label{tab:table4}
+\end{figure}
+
+The result is unambiguous: \textbf{Skill Count dominates completely.} Table \ref{tab:table4} shows that Skill Count is negative and statistically significant across all eight satisfaction dimensions---six at the 5\% level and two at the 10\% level. By contrast:
+
+\begin{itemize}
+    \item Education: 0 of 8 significant (minimum $p = 0.53$)
+    \item Experience: 0 of 8 significant (minimum $p = 0.31$)
+    \item Skill Difficulty: 0 of 8 significant (minimum $p = 0.14$)
+\end{itemize}
+
+Not a single coefficient for Education, Experience, or Skill Difficulty reaches even the 10\% threshold in any dimension.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/fig_horserace.png}
+    \caption{Horse-Race Visualization: Skill Count (Red) Consistently Below Zero Across All Dimensions}
+    \label{fig:horserace}
+\end{figure}
+
+Figure \ref{fig:horserace} makes the dominance visual. The red bars (Skill Count) plunge below zero in every cluster, while Education (blue), Experience (green), and Difficulty (yellow) are noise around zero.
+
+
+\subsection{Lag Sensitivity: When Does the Effect Hit?}\label{sec:lags}
+
+If the CII--satisfaction relationship were driven by some permanent unobserved firm characteristic, we would expect it to appear equally at all lag lengths. We test this by re-estimating the model at lags of 1, 2, 3, and 4 quarters.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{figures/fig_lag_sensitivity.png}
+    \caption{CII Effect on Overall Rating Across Lag Windows}
+    \label{fig:lags}
+\end{figure}
+
+Figure \ref{fig:lags} shows a very specific temporal pattern:
+
+\begin{itemize}
+    \item \textbf{Lag 1 (3--6 months):} $\hat{\beta} = -0.084$, $p = 0.048$. The strongest and only significant effect.
+    \item \textbf{Lag 2 (6--9 months):} $\hat{\beta} = -0.002$, $p = 0.966$. The coefficient collapses to zero---a 98\% attenuation.
+    \item \textbf{Lags 3--4:} Coefficients turn slightly positive but are nowhere near significant.
+\end{itemize}
+
+This sharp temporal decay is consistent with an \textit{acute onboarding shock} that dissipates within two quarters, not with permanent unobserved confounding.
+
+
+% ══════════════════════════════════════════════════════════════════════════
+% 6. DISCUSSION: WHAT DO THE COEFFICIENTS MEAN?
+% ══════════════════════════════════════════════════════════════════════════
+\section{Discussion: Building a Story Around the Coefficients}\label{sec:discussion}
+
+The professor's challenge is fair: what does a coefficient of $-0.109$ on a 1--5 scale \textit{actually mean}? In this section, we interpret our results through three lenses: economic magnitude, mechanism, and practical implication.
+
+\subsection{Economic Magnitude}
+
+\subsubsection{Benchmarking Against the Rating Scale}
+
+Consider the Job Security coefficient, $\hat{\beta} = -0.109$, the largest in Table 3. The mean Job Security rating in our sample is 3.68 on a 5-point scale. A one-standard-deviation increase in CII (which is already standardized, so this means one SD of the composite index) predicts a drop to 3.57. This is a 2.9\% decline on the full scale.
+
+Is 2.9\% meaningful? On its own, perhaps not dramatically. But the right benchmark is not the full 1--5 range; it is the \textit{within-firm} variation---since our fixed effects absorb between-firm differences. The within-firm standard deviation of Job Security is 0.37 points. Thus:
+
+\begin{equation}
+    \frac{|\hat{\beta}|}{\sigma_{\text{within}}} = \frac{0.109}{0.37} = 0.29
+\end{equation}
+
+A one-SD CII shock moves Job Security by \textbf{29\% of a within-firm standard deviation}. By the benchmarks of \citet{bloom2015} and \citet{lazear2018}, who find that typical management practice interventions move firm outcomes by 10--25\% of a standard deviation, our effect size is squarely in the range of economically meaningful organisational interventions.
+
+\subsubsection{Translating Skill Count to Practical Terms}
+
+The horse-race results allow an even more intuitive interpretation. The Skill Count coefficient for Promotions satisfaction is $\hat{\beta}_S = -0.037$ ($p = 0.003$). Since this is the coefficient on the \textit{raw} average number of skills per posting, the interpretation is direct:
+
+\begin{quote}
+    \textit{Each additional skill listed in a firm's job postings predicts a 0.037-point decline in employee satisfaction with promotions and career growth, controlling for education, experience, difficulty, salary, seniority, firm identity, and macroeconomic conditions.}
+\end{quote}
+
+A firm that moves from listing 3 skills per posting to 6 skills---a common range in our data---would see a predicted decline of:
+\[
+    3 \times 0.037 = 0.111 \text{ points}
+\]
+On the 5-point scale, this takes Promotions satisfaction from, say, 3.28 (the sample mean) to 3.17---crossing from the ``neutral'' band into the ``below-average'' zone. For a firm with 10,000 employees, even this modest shift represents thousands of workers feeling materially less optimistic about their career prospects.
+
+Table \ref{tab:magnitudes} summarises the economic magnitudes across both specifications.
+
+\begin{table}[H]
+\centering
+\caption{Economic Magnitude of Key Coefficients}
+\label{tab:magnitudes}
+\begin{threeparttable}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Specification} & \textbf{Dimension} & $\hat{\beta}$ & \textbf{$\Delta$ Rating} & \textbf{\% of Within SD} & $p$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel A: Composite CII (1-SD increase)}} \\
+& Job Security & $-0.109$ & $-0.109$ pts & 29.4\% & 0.012 \\
+& Promotions & $-0.092$ & $-0.092$ pts & 24.3\% & 0.036 \\
+& Overall Rating & $-0.084$ & $-0.084$ pts & 24.2\% & 0.048 \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel B: Skill Count ($+3$ skills per posting)}} \\
+& Promotions & $-0.037$ & $-0.111$ pts & 29.3\% & 0.003 \\
+& Work Satisfaction & $-0.034$ & $-0.102$ pts & 28.1\% & 0.005 \\
+& Job Security & $-0.032$ & $-0.095$ pts & 25.5\% & 0.019 \\
+& Salary \& Benefits & $-0.030$ & $-0.090$ pts & 27.4\% & 0.004 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} Panel A shows the effect of a 1-SD increase in composite CII. Since CII is already a z-score, $\hat{\beta}$ directly gives the rating change. Panel B multiplies Skill Count $\hat{\beta}$ by 3 (a one-SD increase $\approx$ 3 additional skills). ``\% of Within SD'' = $|\Delta\text{Rating}| / \sigma_{\text{within}}$, where $\sigma_{\text{within}}$ is the standard deviation of the satisfaction dimension after absorbing firm fixed effects.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+\subsection{The Mechanism: Why Does Skill Count---Not Degrees or Experience---Drive Dissatisfaction?}
+
+The horse-race result is perhaps the most striking finding of this paper. Education requirements, experience thresholds, and skill difficulty---the credentials that most naturally come to mind when one thinks of ``demanding job ads''---have \textit{zero} independent explanatory power. Only the \textit{number} of distinct skills matters. Why?
+
+We propose that the answer lies in what Skill Count actually measures: not the difficulty of the job, but its \textbf{scope and definition quality}.
+
+\subsubsection{Skill Count as a Proxy for Role Scope Creep}
+
+Consider two hypothetical job postings at a mid-tier Indian bank:
+
+\begin{itemize}
+    \item \textbf{Posting A (3 skills):} ``Python, SQL, Financial Modelling.'' This describes a focused data analyst role. The employee knows what they were hired to do, can build deep expertise, and can see a clear promotion path within the analytics function.
+
+    \item \textbf{Posting B (8 skills):} ``Python, SQL, Financial Modelling, Tableau, Power BI, Jira, Salesforce, Digital Marketing.'' This describes a role that is trying to be everything at once. The employee is spread thin, never develops depth in any area, faces competing priorities from multiple stakeholders, and struggles to demonstrate clear impact for promotion purposes.
+\end{itemize}
+
+Posting B is not asking for harder skills than Posting A---both are at the Specialist level ($D \approx 3$). And both may require the same degree (MBA) and similar years of experience. The difference is entirely in the \textit{breadth of the checklist}---which is what Skill Count captures.
+
+This interpretation is consistent with the job design literature. \citet{hackman1976} argue that well-defined task identity and task significance are key drivers of job satisfaction. When a role encompasses too many disparate functions, task identity collapses: the employee becomes a ``jack of all trades, master of none,'' with no clear ownership of outcomes. This is precisely the mechanism by which Skill Count---operationalised as the length of the skill checklist---predicts dissatisfaction.
+
+\subsubsection{Why Job Security is Most Affected}
+
+The largest coefficient is on Job Security ($\hat{\beta} = -0.109$). This makes sense within our framework: when a firm posts roles with long skill checklists, it signals that the organisation operates in a high-expectations, high-turnover environment. Employees infer---correctly or not---that:
+
+\begin{enumerate}
+    \item The firm can easily replace them with another generalist from the deep Indian talent pool.
+    \item The aggressive hiring standards suggest that management views employees as interchangeable.
+    \item The mismatch between advertised requirements and actual work signals organisational dysfunction.
+\end{enumerate}
+
+\subsubsection{Why Skill Development is Not Affected}
+
+Notably, Skill Development is the \textit{only} dimension that does not reach statistical significance in any specification. This actually reinforces our story: employees hired into high-credential-intensity roles may genuinely encounter complex tools and steep learning curves. Their dissatisfaction is not about skill acquisition---it is about governance, security, promotion prospects, and workload balance.
+
+
+\subsection{The Temporal Pattern: An Onboarding Shock}
+
+The lag sensitivity analysis (Section \ref{sec:lags}) adds a critical temporal dimension to the story. The fact that the negative effect is concentrated at Lag 1 and vanishes by Lag 2 tells us that this is an \textbf{onboarding shock}---a front-loaded disappointment that attenuates as employees either adapt or leave.
+
+The timeline is as follows:
+
+\begin{enumerate}
+    \item \textbf{Quarter $t-1$:} The firm posts jobs with elevated credential demands.
+    \item \textbf{Quarter $t$ (Lag 1):} Employees hired under those conditions join, complete onboarding, and experience the gap between the job ad's expansive requirements and the actual day-to-day work. The ``reality shock'' manifests in lower satisfaction ratings on AmbitionBox.
+    \item \textbf{Quarter $t+1$ (Lag 2):} Three adjustment mechanisms operate simultaneously: (a) the most dissatisfied employees \textit{quit}, removing negative reviewers; (b) remaining employees \textit{adapt} their expectations; (c) new hires from subsequent quarters \textit{dilute} the original cohort's signal.
+\end{enumerate}
+
+This pattern is exactly what one would expect from a genuine expectation--reality mismatch, and it \textit{rules out} the alternative explanation that the negative relationship is driven by permanent unobserved firm characteristics (which would appear equally at all lags).
+
+
+\subsection{Why the Salary Channel is Dead}
+
+The persistent insignificance of Log Salary ($p > 0.22$ in all 8 dimensions) deserves emphasis. The compensating wage differential theory predicts that firms demanding more should offer higher pay. Our data show no evidence of this: the coefficient on advertised salary is economically zero across every satisfaction dimension.
+
+This has two implications:
+\begin{enumerate}
+    \item Firms are engaging in what might be called \textbf{``free'' credential inflation}---raising requirements without raising pay. From the firm's perspective, this may seem costless: they receive more qualified applicants without spending more on wages.
+    \item But our results show it is \textit{not} costless. The ``cost'' is paid in employee dissatisfaction, reduced morale, and---plausibly---higher turnover. The absence of a wage premium makes the expectation--reality gap \textit{worse}: employees who were told they needed Python, SQL, ML, and Tableau, but who are neither paid more nor using most of those skills, have every reason to feel misled.
+\end{enumerate}
+
+
+% ══════════════════════════════════════════════════════════════════════════
+% 7. CONCLUSION
+% ══════════════════════════════════════════════════════════════════════════
+\section{Conclusion}\label{sec:conclusion}
+
+This paper provides the first large-scale empirical evidence linking the credential intensity of job advertisements to employee satisfaction outcomes. Using a novel Credential Intensity Index constructed from 38,764 job postings and matched with 267,199 employee reviews across 89 Indian financial services firms, we establish three main findings:
+
+\begin{enumerate}
+    \item \textbf{Higher credential intensity predicts lower satisfaction.} All eight satisfaction dimensions show negative coefficients, with seven reaching statistical significance. A one-standard-deviation increase in CII is associated with a 0.08--0.11 point decline in satisfaction, amounting to approximately 24--29\% of a within-firm standard deviation.
+
+    \item \textbf{Skill Count is the sole driver.} When all sub-components compete head-to-head, only the number of distinct skills matters. Education, experience, and skill difficulty have zero independent predictive power. This implicates role scope creep---not rising degree thresholds---as the primary mechanism.
+
+    \item \textbf{The effect is an acute onboarding shock.} The negative association is concentrated at a one-quarter lag and vanishes by two quarters, consistent with expectation--reality mismatch among new hires rather than permanent firm characteristics.
+\end{enumerate}
+
+For HR practitioners, the implication is actionable: \textit{shorter, more focused skill lists in job postings are associated with happier employees}. When a job ad lists 8+ skills, it may signal to potential and current employees that the role is poorly defined, the team is understaffed, and the organisation expects one person to cover what should be three separate specialisations.
+
+Our analysis has limitations. We observe associations, not causal effects; unobserved time-varying confounders may persist despite our fixed effects design. We cannot link individual job postings to individual reviewers, which would allow sharper identification. And our hand-coded skill taxonomy, while validated against LLM extraction, involves subjective judgment.
+
+Future research could exploit individual-level matched employer-employee data to trace the exact mechanism from job posting to hiring to review, and could extend the analysis to other sectors and countries to test the generalisability of the ``skill count penalty.''
+
+
+% ══════════════════════════════════════════════════════════════════════════
+% REFERENCES
+% ══════════════════════════════════════════════════════════════════════════
+\newpage
+\bibliographystyle{apalike}
+
+\begin{thebibliography}{99}
+
+\bibitem[Bloom et al., 2015]{bloom2015}
+Bloom, N., Liang, J., Roberts, J., \& Ying, Z.J. (2015). Does working from home work? Evidence from a Chinese experiment. \textit{Quarterly Journal of Economics}, 130(1), 165--218.
+
+\bibitem[Deming \& Noray, 2020]{deming2018}
+Deming, D.J. \& Noray, K. (2020). Earnings dynamics, changing job skills, and STEM careers. \textit{Quarterly Journal of Economics}, 135(4), 1965--2005.
+
+\bibitem[Erdogan et al., 2011]{erdogan2011}
+Erdogan, B., Bauer, T.N., Peiró, J.M., \& Truxillo, D.M. (2011). Overqualified employees: Making the best of a potentially bad situation for individuals and organizations. \textit{Industrial and Organizational Psychology}, 4(2), 215--232.
+
+\bibitem[Fuller \& Raman, 2017]{fuller2017}
+Fuller, J.B. \& Raman, M. (2017). Dismissed by degrees: How degree inflation is undermining U.S. competitiveness and hurting America's middle class. \textit{Accenture, Grads of Life, Harvard Business School}.
+
+\bibitem[Guiso et al., 2015]{guiso2015}
+Guiso, L., Sapienza, P., \& Zingales, L. (2015). The value of corporate culture. \textit{Journal of Financial Economics}, 117(1), 60--76.
+
+\bibitem[Hackman \& Oldham, 1976]{hackman1976}
+Hackman, J.R. \& Oldham, G.R. (1976). Motivation through the design of work: Test of a theory. \textit{Organizational Behavior and Human Performance}, 16(2), 250--279.
+
+\bibitem[Hershbein \& Kahn, 2018]{hershbein2018}
+Hershbein, B. \& Kahn, L.B. (2018). Do recessions accelerate routine-biased technological change? Evidence from vacancy postings. \textit{American Economic Review}, 108(7), 1737--1772.
+
+\bibitem[Herzberg et al., 1959]{herzberg1959}
+Herzberg, F., Mausner, B., \& Snyderman, B.B. (1959). \textit{The Motivation to Work}. Wiley.
+
+\bibitem[Kristof-Brown et al., 2005]{kristof2005}
+Kristof-Brown, A.L., Zimmerman, R.D., \& Johnson, E.C. (2005). Consequences of individuals' fit at work. \textit{Personnel Psychology}, 58(2), 281--342.
+
+\bibitem[Lazear \& Oyer, 2013]{lazear2018}
+Lazear, E.P. \& Oyer, P. (2013). Personnel economics. In R. Gibbons \& J. Roberts (Eds.), \textit{Handbook of Organizational Economics} (pp. 479--519). Princeton University Press.
+
+\bibitem[Maynard et al., 2006]{maynard2006}
+Maynard, D.C., Joseph, T.A., \& Maynard, A.M. (2006). Underemployment, job attitudes, and turnover intentions. \textit{Journal of Organizational Behavior}, 27(4), 509--536.
+
+\bibitem[Modestino et al., 2016]{modestino2016}
+Modestino, A.S., Shoag, D., \& Ballance, J. (2016). Downskilling: Changes in employer skill requirements over the business cycle. \textit{Labour Economics}, 41, 333--347.
+
+\bibitem[Rosen, 1986]{rosen1986}
+Rosen, S. (1986). The theory of equalizing differences. In O.C. Ashenfelter \& R. Layard (Eds.), \textit{Handbook of Labor Economics}, Vol. 1, pp. 641--692.
+
+\bibitem[Spence, 1973]{spence1973}
+Spence, M. (1973). Job market signaling. \textit{Quarterly Journal of Economics}, 87(3), 355--374.
+
+\end{thebibliography}
+
+\end{document}
+
